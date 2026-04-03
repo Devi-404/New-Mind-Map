@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI_MIND_MAP | The Neural Nexus Omni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f2ff;
+            --purple: #aa00ff;
+            --crimson: #ff003c;
+            --bg: #000000;
+        }
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow: hidden; /* Prevent scrolling during intro */
+            height: 400vh; /* Allow scroll triggers later */
+        }
+        .font-sync { font-family: 'Syncopate', sans-serif; }
+        
+        /* WebGL Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -2;
+            filter: contrast(120%) brightness(80%);
+        }
+
+        /* Full Potential Mind Map Canvas */
+        #map-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -1;
+            pointer-events: auto; /* Allow interaction */
+        }
+
+        /* Cinematic HUD Elements */
+        .hud-border {
+            position: fixed;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .glitch-text {
+            animation: textGlitch 0.2s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes textGlitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); color: var(--cyan); }
+            40% { transform: translate(-2px, -2px); color: var(--purple); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .reveal-mask {
+            clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+        }
+
+        /* Scanline Overlay */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="map-canvas"></canvas>
+
+    <div id="intro-overlay" class="fixed inset-0 bg-black z-50 flex flex-col justify-center items-center">
+        <h1 class="font-sync text-6xl md:text-9xl tracking-tighter text-transparent" style="-webkit-text-stroke: 1px var(--cyan);">MIND_MAP_OMNI</h1>
+        <p class="mono text-[10px] text-zinc-500 uppercase tracking-[1em] mt-8 animate-pulse">Initializing Data Stream... [v1.0]</p>
+    </div>
+
+    <div class="hud-border top-4 left-4 right-4 bottom-4"></div>
+    <div class="hud-border top-6 left-6 right-6 bottom-6 opacity-50"></div>
+    
+    <nav class="fixed top-12 w-full p-8 flex justify-between items-center z-40 px-16 opacity-0" id="nav">
+        <div class="font-sync text-xl tracking-tighter text-[--cyan] glitch-text">NEURAL_NEXUS</div>
+        <div class="flex gap-10 text-[10px] uppercase tracking-[0.4em] font-bold">
+            <a href="#lab" class="nav-link text-zinc-400 hover:text-white transition">[ TERMINAL ACCESS ]</a>
+            <a href="#contact" class="nav-link bg-[--cyan] text-black px-4 py-1 hover:bg-white transition">[ EXPORT_LOGS ]</a>
+        </div>
+    </nav>
+
+    <section class="h-screen relative z-30 flex flex-col justify-center p-16 md:p-32" id="theory">
+        <div class="max-w-4xl space-y-12">
+            <div class="space-y-4 reveal-mask" id="reveal-1">
+                <h2 class="font-sync text-4xl uppercase text-[--purple] tracking-widest equation-glow">01 // Semantic Anchoring</h2>
+                <p class="text-zinc-400 leading-relaxed text-sm md:text-base">AI mind mapping begins by anchoring unstructured data (concepts, text, images) into a semantic space. A node is not defined by its content, but by its relational distance. This is <span class="text-white font-bold">Concept Embedding</span>.</p>
+            </div>
+            <div class="space-y-4 reveal-mask" id="reveal-2">
+                <h2 class="font-sync text-4xl uppercase text-[--cyan] tracking-widest equation-glow">02 // Cognitive Synthesis</h2>
+                <p class="text-zinc-400 leading-relaxed text-sm md:text-base">Mind maps amplify human cognition. Their associative structure mirrors neural pathways, enabling: **Enhanced Recall**, **Rapid Pattern Synthesis**, and **Strategic Problem Solving**. AI utilizes them to visualize and debug **Reasoning Flows**.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-screen relative z-30 flex flex-col justify-center p-16 md:p-32 bg-zinc-950/40" id="build">
+        <div class="max-w-4xl space-y-12">
+            <div class="space-y-4 reveal-mask" id="reveal-3">
+                <h2 class="font-sync text-4xl uppercase text-[--crimson] tracking-widest equation-glow">03 // The Architecture of Thought</h2>
+                <p class="text-zinc-400 leading-relaxed text-sm md:text-base">What is built here is a digital simulacrum of the Mind. It is composed of three kinetic elements: **Nodes** (representing concepts or data), **Edges** (representing relations or force), and **Emergent Structure** (the geometric result). It is built upon the unlimited graphical freedom of HTML5 Canvas for its cognitive simulation.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="fixed bottom-10 w-full text-center z-30 opacity-40 text-[8px] mono tracking-[0.5em] uppercase">Built for Deviprasad Sahu // Unlimited Animated Omni Engine</footer>
+
+    <script id="vertexShader" type="x-shader/x-vertex">
+        varying vec2 vUv;
+        varying float vDist;
+        uniform float time;
+        uniform vec2 mouse;
+        void main() {
+            vUv = uv;
+            vec3 pos = position;
+            // Calculate distance to mouse for distortion
+            float d = distance(pos.xy / 20.0, mouse.xy);
+            vDist = d;
+            // Distort vertices based on distance and time
+            pos.z = sin(d * 10.0 - time * 2.0) * 0.5;
+            pos.z += sin(pos.x * 0.2 + time) * cos(pos.y * 0.2 + time) * 1.5;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+        }
+    </script>
+    <script id="fragmentShader" type="x-shader/x-fragment">
+        varying vec2 vUv;
+        varying float vDist;
+        uniform float time;
+        uniform vec2 resolution;
+        void main() {
+            vec2 p = vUv - 0.5;
+            float r = resolution.x / resolution.y;
+            p.x *= r;
+            
+            // Grid color pulsing with time
+            vec3 color = vec3(0.0, 0.95, 1.0); // Cyan
+            color *= sin(time + vUv.x * 10.0 + vUv.y * 10.0) * 0.5 + 0.5;
+            
+            // Change color and intensity near mouse
+            float proximity = 1.0 - smoothstep(0.0, 0.3, vDist);
+            color = mix(color, vec3(1.0, 0.0, 0.24), proximity); // Crimson Glitch
+            
+            gl_FragColor = vec4(color, proximity * 0.5 + 0.1);
+        }
+    </script>
+
+    <script>
+        // --- INITIALIZATION ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- CINEMATIC INTRO (MAINTAINED) ---
+        const tlIntro = gsap.timeline();
+        tlIntro.to("#intro-overlay h1", { scale: 1.1, duration: 2, ease: "power2.inOut" })
+               .to("#intro-overlay", { opacity: 0, duration: 1.5, ease: "power4.inOut" })
+               .set("#intro-overlay", { display: "none" })
+               .set("body", { overflow: "auto" }) // Allow scrolling
+               .to("#nav", { opacity: 1, y: 20, duration: 1 });
+
+        // --- WebGL BACKGROUND (THREE.JS + SHADERS) ---
+        const bgScene = new THREE.Scene();
+        const bgCamera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const bgRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true, antialias: true });
+        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+
+        const uniforms = {
+            time: { value: 0 },
+            mouse: { value: new THREE.Vector2(0, 0) },
+            resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+        };
+
+        const geometry = new THREE.IcosahedronGeometry(20, 20);
+        const material = new THREE.ShaderMaterial({
+            uniforms: uniforms,
+            vertexShader: document.getElementById('vertexShader').textContent,
+            fragmentShader: document.getElementById('fragmentShader').textContent,
+            wireframe: true,
+            transparent: true
+        });
+        const grid = new THREE.Mesh(geometry, material);
+        grid.rotation.x = -Math.PI / 2.5;
+        bgScene.add(grid);
+        bgCamera.position.z = 12;
+        bgCamera.position.y = 4;
+
+        document.addEventListener('mousemove', (e) => {
+            uniforms.mouse.value.x = (e.clientX / window.innerWidth) * 2 - 1;
+            uniforms.mouse.value.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        function animateBg() {
+            requestAnimationFrame(animateBg);
+            uniforms.time.value += 0.05;
+            grid.rotation.y += 0.001;
+            bgRenderer.render(bgScene, bgCamera);
+        }
+        animateBg();
+
+        // --- INTERACTIVE MIND MAP CANVAS (ADVANCED CANVAS 2D) ---
+        const mapCanvas = document.getElementById('map-canvas');
+        const mCtx = mapCanvas.getContext('2d');
+        mapCanvas.width = window.innerWidth;
+        mapCanvas.height = window.innerHeight;
+
+        const concepts = [
+            { id: "AI", label: "NEURAL COGNITION", x: window.innerWidth / 2, y: window.innerHeight / 2, type: "core" },
+            { id: "NLP", label: "Language Model", x: 250, y: 250 },
+            { id: "Vision", label: "Computer Vision", x: window.innerWidth - 250, y: 250 },
+            { id: "Graphs", label: "Knowledge Graph", x: 250, y: window.innerHeight - 250 },
+            { id: "Optimize", label: "Gradient Descent", x: window.innerWidth - 250, y: window.innerHeight - 250 },
+            { id: "Vector", label: "Vector Embed", x: window.innerWidth / 2, y: 150 },
+            { id: "Semantic", label: "Semantic Linkage", x: window.innerWidth / 2, y: window.innerHeight - 150 },
+            { id: "Recal", label: "Enhanced Recall", x: 100, y: window.innerHeight / 2 },
+            { id: "Pattern", label: "Pattern Synthesis", x: window.innerWidth - 100, y: window.innerHeight / 2 }
+        ];
+
+        const connections = [
+            { from: "AI", to: "NLP" }, { from: "AI", to: "Vision" }, { from: "AI", to: "Graphs" }, 
+            { from: "AI", to: "Optimize" }, { from: "AI", to: "Vector" }, { from: "AI", to: "Semantic" },
+            { from: "NLP", to: "Vector" }, { from: "Graphs", to: "Semantic" },
+            { from: "Semantic", to: "Recal" }, { from: "Semantic", to: "Pattern" }
+        ];
+
+        let nodes = concepts.map(c => ({ ...c, vx: 0, vy: 0, r: c.type === "core" ? 60 : 30, hue: c.type === "core" ? 180 : 270 }));
+        let pulses = [];
+
+        function animateMap() {
+            mCtx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
+            
+            // Draw Connections First (Glow + Gradient)
+            mCtx.setLineDash([10, 5]); // Dashed Conduits
+            mCtx.lineWidth = 1;
+            connections.forEach(c => {
+                const from = nodes.find(n => n.id === c.from);
+                const to = nodes.find(n => n.id === c.to);
+                const grad = mCtx.createLinearGradient(from.x, from.y, to.x, to.y);
+                grad.addColorStop(0, `hsla(${from.hue}, 100%, 50%, 0.1)`);
+                grad.addColorStop(1, `hsla(${to.hue}, 100%, 50%, 0.1)`);
+                mCtx.strokeStyle = grad;
+                mCtx.beginPath(); mCtx.moveTo(from.x, from.y); mCtx.lineTo(to.x, to.y); mCtx.stroke();
+            });
+            mCtx.setLineDash([]); // Reset
+
+            // Physics: Force-directed attraction/repulsion
+            nodes.forEach((n, i) => {
+                // Attract to semantic neighbors
+                const relConnections = connections.filter(c => c.from === n.id || c.to === n.id);
+                relConnections.forEach(c => {
+                    const toNode = nodes.find(n2 => n2.id === (c.from === n.id ? c.to : c.from));
+                    const dx = toNode.x - n.x;
+                    const dy = toNode.y - n.y;
+                    const dist = Math.hypot(dx, dy);
+                    const ideal = n.type === 'core' ? 300 : 200;
+                    if(dist > ideal) {
+                        n.vx += dx * 0.0005; n.vy += dy * 0.0005;
+                    }
+                });
+
+                // Attract to center (Nexus Gravity)
+                const cDx = mapCanvas.width/2 - n.x;
+                const cDy = mapCanvas.height/2 - n.y;
+                const cDist = Math.hypot(cDx, cDy);
+                n.vx += cDx * 0.0001; n.vy += cDy * 0.0001;
+
+                // Repulse from other nodes
+                nodes.forEach((n2, j) => {
+                    if (i === j) return;
+                    const rDx = n2.x - n.x;
+                    const rDy = n2.y - n.y;
+                    const rDist = Math.hypot(rDx, rDy);
+                    if (rDist < 180) {
+                        n.vx -= rDx * 0.001; n.vy -= rDy * 0.001;
+                    }
+                });
+
+                // Update Position
+                n.vx *= 0.94; n.vy *= 0.94; // Friction
+                n.x += n.vx; n.y += n.vy;
+
+                // Draw Node (Concentric Rings + Gradient + Glow)
+                mCtx.shadowBlur = n.type === 'core' ? 80 : 30;
+                mCtx.shadowColor = `hsla(${n.hue}, 100%, 50%, 0.5)`;
+                mCtx.fillStyle = `hsla(${n.hue}, 100%, 50%, ${n.type === 'core' ? 0.9 : 0.5})`;
+                mCtx.beginPath(); mCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); mCtx.fill();
+                mCtx.fillStyle = `hsla(0, 0%, 100%, 0.05)`; // Center Ring
+                mCtx.beginPath(); mCtx.arc(n.x, n.y, n.r/2, 0, Math.PI * 2); mCtx.fill();
+                mCtx.shadowBlur = 0; // Reset
+
+                // Draw Text
+                mCtx.fillStyle = '#fff';
+                mCtx.font = `${n.type === 'core' ? '14px' : '11px'} 'Syncopate', sans-serif`;
+                mCtx.textAlign = 'center';
+                mCtx.fillText(n.label, n.x, n.y + 5);
+            });
+
+            // Draw Pulses (Trails + Gradient Orb)
+            pulses.forEach((p, i) => {
+                p.prevPos.push({x: p.x, y: p.y});
+                if(p.prevPos.length > 20) p.prevPos.shift(); // Trail Length
+
+                const dx = p.to.x - p.x;
+                const dy = p.to.y - p.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 10) { pulses.splice(i, 1); return; } // Remove on reach
+                p.x += dx * 0.12; p.y += dy * 0.12; // Move towards 'to' node
+
+                // Draw Trail
+                mCtx.strokeStyle = `rgba(255, 255, 255, 0.2)`;
+                mCtx.lineWidth = 1;
+                mCtx.beginPath();
+                p.prevPos.forEach((pos, j) => {
+                    mCtx.lineTo(pos.x, pos.y);
+                });
+                mCtx.stroke();
+
+                // Draw Energy Orb
+                const grad = mCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 6);
+                grad.addColorStop(0, '#fff'); grad.addColorStop(1, '#ff003c'); // White Core, Crimson Glow
+                mCtx.fillStyle = grad;
+                mCtx.shadowBlur = 30; mCtx.shadowColor = '#ff003c';
+                mCtx.beginPath(); mCtx.arc(p.x, p.y, 6, 0, Math.PI * 2); mCtx.fill();
+                mCtx.shadowBlur = 0;
+            });
+
+            requestAnimationFrame(animateMap);
+        }
+        animateMap();
+
+        // --- MAP INTERACTION ---
+        mapCanvas.addEventListener('mousedown', (e) => {
+            const rect = mapCanvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            // Find clicked node
+            const clickedNode = nodes.find(n => Math.hypot(n.x - mouseX, n.y - mouseY) < n.r);
+            
+            if(clickedNode) {
+                clickedNode.hue = 0; // Turn Red on click (Glitch Trigger)
+                setTimeout(() => clickedNode.hue = clickedNode.type === "core" ? 180 : 270, 200); // Reset
+
+                // Fire Pulses from clicked node to connections
+                const relevantConnections = connections.filter(c => c.from === clickedNode.id || c.to === clickedNode.id);
+                relevantConnections.forEach(c => {
+                    const fromNode = nodes.find(n => n.id === (c.from === clickedNode.id ? c.from : c.to));
+                    const toNode = nodes.find(n => n.id === (c.from === clickedNode.id ? c.to : c.from));
+                    pulses.push({
+                        x: fromNode.x, y: fromNode.y,
+                        prevPos: [], // Clear trail
+                        to: toNode
+                    });
+                });
+            } else {
+                 // Disrupt the Field violently on background click
+                 nodes.forEach(n => {
+                    n.vx += (Math.random() - 0.5) * 60;
+                    n.vy += (Math.random() - 0.5) * 60;
+                 });
+            }
+        });
+
+        // --- SCROLL REVEAL (GSAP) ---
+        gsap.utils.toArray(".reveal-mask").forEach((elem) => {
+            gsap.fromTo(elem, { clipPath: "polygon(0 0, 0 0, 0 100%, 0% 100%)" }, {
+                clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
+                duration: 1.5,
+                ease: "power4.out",
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 80%", // Reveal when element is 80% down the viewport
+                }
+            });
+        });
+
+        // --- RESIZE HANDLER ---
+        window.addEventListener('resize', () => {
+            bgCamera.aspect = window.innerWidth / window.innerHeight;
+            bgCamera.updateProjectionMatrix();
+            bgRenderer.setSize(window.innerWidth, window.innerHeight);
+            uniforms.resolution.value.set(window.innerWidth, window.innerHeight);
+            mapCanvas.width = window.innerWidth;
+            mapCanvas.height = window.innerHeight;
+            // Center nodes on resize
+            nodes.forEach(n => {
+                if(n.id === 'AI') { n.x = window.innerWidth/2; n.y = window.innerHeight/2; }
+                if(n.id === 'Vector' || n.id === 'Semantic') { n.x = window.innerWidth/2; }
+                if(n.x > window.innerWidth) n.x = window.innerWidth - 150;
+                if(n.y > window.innerHeight) n.y = window.innerHeight - 150;
+            });
+        });
+
+    </script>
+</body>
+</html>
